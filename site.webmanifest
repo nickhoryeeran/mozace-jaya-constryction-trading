@@ -1,0 +1,14 @@
+{
+  "name": "Mozace Jaya Construction & Trading",
+  "short_name": "Mozace Jaya",
+  "description": "Tiling, granite floor finishing and plasterglass ceiling contractor serving Johor, Penang and Kuala Lumpur.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a0908",
+  "theme_color": "#0a0908",
+  "lang": "en-MY",
+  "icons": [
+    { "src": "/assets/img/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
