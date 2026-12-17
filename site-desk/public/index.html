@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151617">
+<title>Site daily desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#141517);--card:light-dark(#fff,#1f2023);--ink:light-dark(#151617,#f1efe9);--mute:light-dark(#5d5f63,#a4a6aa);--line:light-dark(#dddbd4,#33353a);--yel:#ffc400;--blk:#151617;--red:light-dark(#c8321f,#ff6b55);--grn:light-dark(#1d7a46,#5fd08f)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button,.btn{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+button.pri,.btn.pri{background:var(--yel);border-color:var(--yel);color:var(--blk)}
+button.sm,.btn.sm{min-height:36px;padding:0 10px;font-size:14px;border-width:1px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+input[type=checkbox]{width:22px;min-height:22px;flex:none}
+textarea{min-height:90px;resize:vertical}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+[hidden]{display:none!important}
+header{background:var(--blk);color:#fff;padding:14px max(4vw,16px) 0}
+header::after{content:"";display:block;height:10px;margin:14px calc(-1*max(4vw,16px)) 0;background:repeating-linear-gradient(-45deg,var(--yel) 0 18px,var(--blk) 18px 36px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;max-width:1240px;margin:auto}
+.top h1{font-size:clamp(30px,5vw,46px)}
+.top p{margin:2px 0 0;color:#c9c9c9;font-size:15px}
+.top p button{color:#fff;border-color:#666;min-height:30px;font-size:13px;margin-left:6px}
+.kpis{display:flex;gap:22px;flex-wrap:wrap}
+.kpi b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--yel)}
+.kpi span{font-size:13px;color:#c9c9c9}
+nav{display:flex;gap:4px;max-width:1240px;margin:14px auto 0;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a.on{background:var(--yel);color:var(--blk)}
+nav a i{font-style:normal;background:#c8321f;color:#fff;border-radius:10px;font-size:13px;padding:0 7px}
+nav a.on i{background:var(--blk)}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 60px}
+.view{display:none}.view.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
+.head p{margin:4px 0 0;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin-bottom:12px}
+.f2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.empty{padding:20px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.item:first-child{border-top:0}
+.item small{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--line)}
+.tag.late{background:var(--red);color:#fff}.tag.ok{background:var(--grn);color:#fff}.tag.y{background:var(--yel);color:var(--blk)}
+.bar{position:relative;height:14px;background:var(--line);border-radius:4px;margin-top:6px}
+.bar span{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:4px}
+.bar span.behind{background:var(--red)}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--yel);border-radius:2px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.task .ctl{display:flex;gap:6px;align-items:center;justify-content:end}
+.task .ctl b{font:800 22px "Barlow Condensed";width:48px;text-align:right}
+.zone{margin-top:22px}
+.zone h3{display:flex;justify-content:space-between;gap:8px;border-bottom:3px solid var(--yel);padding-bottom:6px}
+.report{background:var(--blk);color:#f1efe9;border-radius:12px;padding:18px;white-space:pre-wrap;font:15px/1.55 Barlow,sans-serif;max-height:600px;overflow:auto}
+.crew{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;padding:6px 0}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.step button{border:0;border-radius:0;min-height:40px;width:40px;padding:0}
+.step span{flex:1;text-align:center;font-weight:600}
+.ph{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.ph figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:var(--line);aspect-ratio:4/3}
+.ph a{display:block;height:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:13px;padding:4px 8px}
+.ph .x{position:absolute;top:6px;right:6px;min-height:32px;padding:0 8px;background:#000b;color:#fff;border:0;font-size:13px}
+.thumb{width:64px;height:48px;object-fit:cover;border-radius:6px;vertical-align:middle}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--yel);color:var(--blk);font-weight:600;padding:12px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+.toast.on{opacity:1}
+.banner{background:var(--yel);color:var(--blk);padding:10px max(4vw,16px);font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr.old td{color:var(--mute);text-decoration:line-through}
+.scroll{overflow-x:auto}
+.gate{max-width:460px;margin:8vh auto;padding:0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:4px 6px 4px 12px;background:var(--card)}
+.chip button{min-height:28px;padding:0 8px;border:0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.task{grid-template-columns:minmax(0,1fr)}.task .ctl{justify-content:start}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+
+<!-- sign in / first setup -->
+<section id="gate" class="gate" hidden>
+  <h1 style="font-size:44px">Site daily desk</h1>
+  <div id="gLogin">
+    <p>Open the link your site supervisor sent you on WhatsApp. If the link didn't open the app, paste it here.</p>
+    <label>Your link<input id="gLink" placeholder="https://…/#k=…" autocomplete="off"></label>
+    <div class="row" style="margin-top:12px"><button class="pri" id="gGo">Sign in</button></div>
+  </div>
+  <div id="gSetup" hidden>
+    <p>First time here. Create the supervisor account with the setup key you saved in Cloudflare.</p>
+    <label>Your name<input id="sName" placeholder="e.g. Nicholas"></label>
+    <label style="margin-top:10px">Setup key<input id="sKey" type="password" autocomplete="off"></label>
+    <div class="row" style="margin-top:12px"><button class="pri" id="sGo">Create supervisor account</button></div>
+  </div>
+  <p class="note" id="gMsg"></p>
+</section>
+
+<div id="app" hidden>
+<header>
+  <div class="top">
+    <div>
+      <h1 id="pName">Site daily desk</h1>
+      <p><span id="today"></span> · <span id="whoami"></span><button id="out" class="sm">Sign out</button></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+  <!-- TODAY (supervisor, boss) -->
+  <section class="view" id="v-today">
+    <div class="head">
+      <div><h2>Today's log → one report</h2><p>Subcons key in their own headcount and photos. You add weather, issues and tomorrow's plan.</p></div>
+      <div class="row"><button class="pri" id="cpRep">Copy daily report</button><a class="btn" id="waRep" target="_blank" rel="noopener">WhatsApp</a><button id="cpBoss">Copy boss summary</button></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Weather & manpower</h3>
+        <div class="f2">
+          <label>AM<select id="wAm" class="supw"><option>Fine</option><option>Cloudy</option><option>Rain</option></select></label>
+          <label>PM<select id="wPm" class="supw"><option>Fine</option><option>Cloudy</option><option>Rain</option></select></label>
+        </div>
+        <div id="crew" style="margin-top:12px"></div>
+        <h3 style="margin-top:18px">Issues & tomorrow</h3>
+        <label>Issues on site<textarea id="issues" class="supw"></textarea></label>
+        <label style="margin-top:10px">Plan for tomorrow<textarea id="tmr" class="supw"></textarea></label>
+      </div>
+      <div class="card">
+        <h3>Generated report</h3>
+        <div class="report" id="rep"></div>
+        <p class="note">Updates live as subcons send headcount and photos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY SITE (subcon) -->
+  <section class="view" id="v-me">
+    <div class="head"><div><h2 id="meName">My site</h2><p>Three things a day: headcount, photos, and fix your defects.</p></div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>My men on site today</h3>
+        <div id="meMen"></div>
+        <div class="row" style="margin-top:16px"><a class="btn pri" href="#photos">Upload today's photos</a></div>
+        <p class="note" id="mePh"></p>
+      </div>
+      <div class="card">
+        <h3>My defects to fix</h3>
+        <div id="meDef"></div>
+      </div>
+      <div class="card">
+        <h3>Need hardware?</h3>
+        <div class="f2">
+          <label>Item<input id="mItem" list="items" placeholder="Cutting disc 4&quot;"></label>
+          <label>Qty<input id="mQty" type="number" min="1" value="1"></label>
+          <label>Unit<select id="mUnit" class="units"></select></label>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="mAdd">Send request to supervisor</button></div>
+        <div id="meOrd" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="v-progress">
+    <div class="head">
+      <div><h2>Progress by zone</h2><p>Yellow mark is where the programme says you should be today.</p></div>
+      <div class="row"><label>Show<select id="pf"><option value="all">All works</option><option value="behind">Behind only</option></select></label></div>
+    </div>
+    <div id="zones"></div>
+    <div class="card" style="margin-top:28px">
+      <h3>Delay log</h3>
+      <div id="dForm" class="sup">
+        <div class="f2">
+          <label>Who<select id="dWho" class="crews"></select></label>
+          <label>Type<select id="dType"><option>Subcon no-show</option><option>Subcon slow</option><option>Workers short</option><option>Material late</option><option>Rain</option><option>Drawing / RFI</option></select></label>
+          <label>Days lost<input id="dDays" type="number" min="0" step="0.5" value="1"></label>
+        </div>
+        <label style="margin-top:10px">Note<input id="dNote" placeholder="e.g. promised Mon, phone off"></label>
+        <div class="row" style="margin-top:10px"><button class="pri" id="dAdd">Log delay</button></div>
+      </div>
+      <div id="delays" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- WORK DONE -->
+  <section class="view" id="v-work">
+    <div class="head"><div><h2>Work done checklist</h2><p>Log what was done today, block by block. The supervisor checks each line against target.</p></div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Log an entry</h3>
+        <div class="f2">
+          <label>Worker's name<input id="kName" placeholder="Ali"></label>
+          <label>Crew<select id="kCrew" class="crews"></select></label>
+          <label>Start<input id="kS" type="time"></label>
+          <label>End<input id="kE" type="time"></label>
+          <label>Block<input id="kBlk" placeholder="B3"></label>
+          <label>Level<input id="kLvl" placeholder="L2"></label>
+        </div>
+        <label style="margin-top:10px">Work done<input id="kWd" placeholder="Skim coat ceiling"></label>
+        <div class="f2" style="margin-top:10px">
+          <label>Unit done<input id="kU" placeholder="25 m² / 3 units"></label>
+          <label>Target met<select id="kTgt"><option value="v">✓ Yes</option><option value="x">✗ No</option></select></label>
+        </div>
+        <label style="margin-top:10px">Remarks<input id="kNote" placeholder="optional"></label>
+        <div class="row" style="margin-top:12px"><button class="pri" id="kAdd">Add entry</button></div>
+      </div>
+      <div class="card scroll"><h3>Today's entries</h3><table class="stack" id="workT"></table></div>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="view" id="v-photos">
+    <div class="head">
+      <div><h2>Site photos</h2><p>Pick many photos at once, tag once. They shrink on your phone before upload to save data.</p></div>
+      <div class="row"><label>Show<select id="gfW"></select></label></div>
+    </div>
+    <div class="card up">
+      <h3>Upload</h3>
+      <div class="drop" id="drop">
+        <input type="file" id="files" accept="image/*" multiple style="max-width:320px;margin:auto">
+        <p class="note" id="stageN">Or drop photos here.</p>
+      </div>
+      <div class="f2" style="margin-top:12px">
+        <label>Zone<select id="pZone" class="zones"></select></label>
+        <label>Type<select id="pType"><option>Progress</option><option>Defect</option><option>Delivery</option><option>Safety</option><option>Before cover-up</option></select></label>
+        <label>Crew<select id="pW" class="crews"></select></label>
+        <label>Note<input id="pNote" placeholder="e.g. lot 3 slab rebar"></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="pri" id="pAdd" disabled>Upload & file photos</button></div>
+    </div>
+    <div id="gallery" style="margin-top:24px"></div>
+  </section>
+
+  <!-- DEFECTS -->
+  <section class="view" id="v-defects">
+    <div class="head">
+      <div><h2>Defect list</h2><p>Who fixes it, by when. Subcons mark Fixed from their phone; you check and close.</p></div>
+      <div class="row"><button id="cpDef">Copy list for subcons</button></div>
+    </div>
+    <div class="grid">
+      <div class="card sup">
+        <h3>New defect</h3>
+        <div class="f2">
+          <label>Location<input id="xLoc" placeholder="Lot 4, master bath"></label>
+          <label>Assign to<select id="xWho" class="crews"></select></label>
+          <label>Due<input id="xDue" type="date"></label>
+        </div>
+        <label style="margin-top:10px">What's wrong<input id="xDesc" placeholder="Hollow tiles near floor trap"></label>
+        <label style="margin-top:10px">Photo (optional)<input id="xPh" type="file" accept="image/*"></label>
+        <div class="row" style="margin-top:12px"><button class="pri" id="xAdd">Add defect</button></div>
+      </div>
+      <div class="card"><h3>Open by subcon</h3><div id="defBy"></div></div>
+    </div>
+    <div class="card scroll" style="margin-top:18px"><table class="stack" id="defT"></table></div>
+  </section>
+
+  <!-- DRAWINGS -->
+  <section class="view" id="v-drawings">
+    <div class="head">
+      <div><h2>Drawing register</h2><p>Latest revision only. Tap a number to open the drawing.</p></div>
+      <div class="row"><input id="gQ" placeholder="Search no. or title" style="width:220px"><label style="display:flex;align-items:center;gap:6px;color:var(--ink);font-size:16px"><input type="checkbox" id="gOld"> Show old revs</label></div>
+    </div>
+    <div class="card scroll"><table class="stack" id="dwgT"></table></div>
+    <div class="card sup" style="margin-top:18px">
+      <h3>Received a new revision?</h3>
+      <div class="f2">
+        <label>Drawing no.<input id="nNo" placeholder="A-201"></label>
+        <label>Title<input id="nTitle" placeholder="First floor plan"></label>
+        <label>Rev<input id="nRev" placeholder="C"></label>
+        <label>From<select id="nFrom"><option>Architect</option><option>C&amp;S engineer</option><option>M&amp;E engineer</option><option>Client</option></select></label>
+      </div>
+      <label style="margin-top:10px">PDF or photo of the drawing<input id="nFile" type="file" accept="application/pdf,image/*"></label>
+      <div class="row" style="margin-top:12px"><button class="pri" id="nAdd">Add & supersede old rev</button></div>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="view" id="v-orders">
+    <div class="head"><div><h2>Hardware for the workers</h2><p>Subcons send requests from their phone. You tick, one message goes to the supplier.</p></div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Add a request</h3>
+        <div class="f2">
+          <label>Item<input id="oItem" list="items" placeholder="Tile spacer 3mm"></label>
+          <label>Qty<input id="oQty" type="number" min="1" value="1"></label>
+          <label>Unit<select id="oUnit" class="units"></select></label>
+          <label>For<select id="oFor" class="crews"></select></label>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="oAdd">Add request</button></div>
+        <h3 style="margin-top:22px">Send to supplier</h3>
+        <label>Supplier<select id="oSup"></select></label>
+        <div class="row" style="margin-top:12px"><button class="pri" id="oPO">Copy order for ticked items</button><a class="btn" id="waPO" target="_blank" rel="noopener">WhatsApp</a></div>
+        <p class="note">Ticked items move to Ordered once sent. Mark them delivered when they arrive.</p>
+      </div>
+      <div class="card"><h3>Requests</h3><div id="orders"></div></div>
+    </div>
+  </section>
+
+  <!-- SETUP (supervisor) -->
+  <section class="view" id="v-setup">
+    <div class="head"><div><h2>Setup</h2><p>Your project, subcons, programme and who can sign in.</p></div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Project</h3>
+        <label>Project name<input id="sPName" placeholder="Block B, 12 units double-storey terrace"></label>
+        <h3 style="margin-top:18px">Zones</h3>
+        <div class="chips" id="zList"></div>
+        <div class="row" style="margin-top:8px"><input id="zNew" placeholder="e.g. Lot 1–6 · Ground floor" style="flex:1"><button id="zAdd">Add</button></div>
+        <h3 style="margin-top:18px">Subcons & crews</h3>
+        <div class="chips" id="cList"></div>
+        <div class="row" style="margin-top:8px"><input id="cNew" placeholder="e.g. Seng Tiling" style="flex:1"><button id="cAdd">Add</button></div>
+        <h3 style="margin-top:18px">Suppliers</h3>
+        <div class="chips" id="uList"></div>
+        <div class="row" style="margin-top:8px"><input id="uNew" placeholder="e.g. Hup Seng Hardware" style="flex:1"><button id="uAdd">Add</button></div>
+        <div id="sample" style="margin-top:18px"></div>
+      </div>
+      <div class="card">
+        <h3>Who can sign in</h3>
+        <div id="people"></div>
+        <div class="f2" style="margin-top:12px">
+          <label>Name<input id="hName" placeholder="Ah Seng"></label>
+          <label>Role<select id="hRole"><option value="crew">Subcon</option><option value="boss">Boss (view only)</option><option value="sup">Supervisor</option></select></label>
+          <label id="hCrewL">Which subcon<select id="hCrew" class="crews"></select></label>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="hAdd">Add person</button></div>
+        <p class="note">Each person gets a private link. Send it on WhatsApp; anyone with the link can sign in as them, so use "New link" if a phone is lost.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Programme</h3>
+      <div class="f2">
+        <label>Zone<select id="tZone" class="zones"></select></label>
+        <label>Work<input id="tName" placeholder="Floor tiling"></label>
+        <label>Done by<select id="tWho" class="crews"></select></label>
+        <label>Start<input id="tS" type="date"></label>
+        <label>Finish<input id="tE" type="date"></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="pri" id="tAdd">Add to programme</button></div>
+      <div id="tList" style="margin-top:12px"></div>
+    </div>
+  </section>
+</main>
+</div>
+<datalist id="items"><option>1.2M Aluminium Level</option><option>1" Paint Brush</option><option>2" Paint Brush</option><option>3" Paint Brush</option><option>2" Paint Roller (Handle)</option><option>2" Paint Roller (Refill)</option><option>4" Paint Roller (Handle)</option><option>4" Paint Roller (Refill)</option><option>8" Paint Roller (Handle)</option><option>8" Paint Roller (Refill)</option><option>3 Pin Industrial Socket 16A 220V</option><option>3 Pin Plug 13A (Square)</option><option>4" Aluminium Cutting Blade</option><option>4" Grinding Disc (Floor)</option><option>4" Grinding Disc (Metal)</option><option>4" Tricraft Fibre Cutter Blade</option><option>7" Aluminium Cutting Blade</option><option>7" Cutting Blade - Wood</option><option>8" Aluminium Cutting Blade</option><option>8" Cutting Blade - Wood</option><option>10" Aluminium Cutting Blade</option><option>10" Cutting Blade - Wood</option><option>14" Tricraft Makita Fibre Cutter Blade A-30R-BF</option><option>14" Cutting Blade (Round)</option><option>Battery AAA</option><option>Battery AA</option><option>Battery (for battery drill)</option><option>Battery (for concrete drill)</option><option>Battery Drill</option><option>Black Garbage Bag</option><option>Black Ink</option><option>Blue Rubber Hand Gloves (pair)</option><option>Coconut Broom</option><option>Concrete Drill</option><option>Charger (for battery concrete drill)</option><option>Charger (for battery drill)</option><option>Charger (for spotlight)</option><option>Chinstrap (helmet)</option><option>Carpenter Pencil</option><option>Double Sided Tape (24pcs)</option><option>Drill Bit 4mm HSS (metal)</option><option>Drill Bit 7mm HSS (metal)</option><option>Drill Bit 8mm HSS (metal)</option><option>Drill Bit 10mm HSS (metal)</option><option>Drill Bit 12mm HSS (metal)</option><option>Drill Bit 5 x 160mm SDS (concrete/wall)</option><option>Drill Bit 6 x 160mm SDS (concrete/wall)</option><option>Drill Bit 6.5 x 160mm SDS (concrete/wall)</option><option>Drill Bit 8 x 160mm SDS (concrete/wall)</option><option>Drill Bit 10 x 160mm SDS (concrete/wall)</option><option>Drill Bit 12 x 160mm SDS (concrete/wall)</option><option>Ear Plug</option><option>Electrical Tape</option><option>Face Mask (N95)</option><option>Female Plug</option><option>Glass Scraper (for putty)</option><option>Hammer Fibre Claw 27mm</option><option>Hand Saw 16"</option><option>Hand Saw Small (wall board saw)</option><option>Hand Scraper 1"</option><option>Hand Scraper 2"</option><option>Hand Scraper 3"</option><option>Hand Scraper 4"</option><option>Hand Scraper 6"</option><option>Hand Scraper 8"</option><option>Hand Scraper 10"</option><option>Hand Sleeve</option><option>Hole Saw 35mm HSS (metal)</option><option>HPPE Gloves 10" CAT</option><option>Inner Liner (helmet)</option><option>Ladder - A-Frame Steps</option><option>Ladder - Platform Steps</option><option>L Ruler 200 x 300mm (putty)</option><option>L Ruler 400 x 600mm Big (putty)</option><option>L Ruler Try Square 300mm</option><option>Laser Level</option><option>Laser Level Battery</option><option>Lenox Bi-metal Saw Blade 61BK (6pcs/pkt)</option><option>Lock (key lock)</option><option>Lock (number lock)</option><option>Locking Pliers 7" / Ceiling Clip</option><option>Locking Pliers 5" / Ceiling Clip</option><option>Male Plug</option><option>Maxbond</option><option>Mop (cleaning)</option><option>Manual Screwdriver (-)</option><option>Manual Screwdriver (+)</option><option>Masking Tape 1" (72pcs)</option><option>Masking Tape 2" (36pcs)</option><option>Measuring Tape 5M</option><option>Measuring Tape 7.5M</option><option>Measuring Tape 10M</option><option>Nylon Broom</option><option>Partition Clip (for putty)</option><option>Pen Knife 285mm</option><option>Pen Knife (partition)</option><option>Putty Knife Blade Partition (10 pcs)</option><option>Putty Plate (for putty)</option><option>R-Deer Chalk Line Automatic Type (Matauk)</option><option>Ramset Gun</option><option>Screw Bag</option><option>Silicone (state colour)</option><option>Screw Drill Bit 100mm</option><option>Screw Drill Bit 150mm</option><option>Screw Drill Bit 200mm</option><option>Screw Drill Bit 300mm</option><option>Spanner 9mm</option><option>Safety Belt</option><option>Safety Harness</option><option>Super Glue</option><option>Silicone Gun</option><option>Safety Vest (green)</option><option>Safety Goggle</option><option>Safety Helmet (white)</option><option>Safety Helmet (yellow)</option><option>Safety Helmet (blue)</option><option>Spotlight - LED Square</option><option>Sanding Holder (putty)</option><option>Safety Shoes Size 40</option><option>Safety Shoes Size 41</option><option>Safety Shoes Size 42</option><option>Safety Shoes Size 43</option><option>Safety Shoes Size 44</option><option>Safety Shoes Size 45</option><option>Safety Shoes Size 46</option><option>Sanding Paper - Round (for machine)</option><option>Sanding Paper - Square</option><option>Scissor Cutter 10"</option><option>Segmented Diamond Cutting Wheel 4"</option><option>Tape - Black</option><option>Tape - Yellow</option><option>Tape - White & Red (safety)</option><option>Trolley (papan)</option><option>Trolley Wheel (red)</option><option>Trolley Wheel (blue)</option><option>Tool Bag 26"</option><option>T-Shirt Grey</option><option>T-Shirt Black</option><option>Torchlight - LED</option><option>Water Level Set 500mm</option><option>WD-40</option><option>Wheel Barrow</option><option>Wheel Barrow Tyre</option><option>Whistle</option></datalist>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+let now,T;
+const setToday=()=>{now=new Date();now.setHours(0,0,0,0);T=ymd(now)};setToday();
+const add=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
+const nice=s=>s?parse(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+const dayName=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fileUrl=k=>/^[pd]\/[0-9-]{10}\/[a-f0-9]{32}\.[a-z]{3,4}$/.test(k||'')?'/api/f/'+k:'';
+const UNITS=['pcs','box','bag','roll','tin','pkt','length'];
+
+// ---------- data ----------
+const R=new Map();let last=0,ME=null;
+const of=k=>[...R.values()].filter(r=>r.kind===k&&!r.del).map(r=>({id:r.id,...r.data}));
+const SET=()=>{const s=R.get('setup');return s&&!s.del?{name:'',zones:[],crews:[],sups:[],...s.data}:{name:'',zones:[],crews:[],sups:[]}};
+const crewName=id=>SET().crews.find(c=>c.id===id)?.name||'(removed crew)';
+const dayRec=()=>R.get('day:'+T)?.data||{wAm:'Fine',wPm:'Fine',issues:'',tmr:''};
+const men=()=>{const m={};of('men').filter(x=>x.d===T).forEach(x=>m[x.w]=x.n);return m};
+const menTotal=()=>Object.values(men()).reduce((a,b)=>a+(+b||0),0);
+
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const banner=m=>{$('#banner').textContent=m||'';$('#banner').hidden=!m};
+async function api(method,url,body){
+  const o={method,headers:{},credentials:'same-origin'};
+  if(body instanceof Blob){o.body=body;o.headers['content-type']=body.type||'application/octet-stream'}
+  else if(body!==undefined){o.body=JSON.stringify(body);o.headers['content-type']='application/json'}
+  const r=await fetch(url,o);const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error||('Error '+r.status));e.status=r.status;e.body=j;throw e}
+  return j;
+}
+let syncing=false;
+async function sync(){
+  if(syncing)return;syncing=true;
+  try{
+    let more=true;
+    while(more){const j=await api('GET','/api/sync?since='+Math.max(0,last-5000));
+      for(const r of j.rows){R.set(r.id,r);last=Math.max(last,r.updated)}more=j.more&&j.rows.length>0}
+    banner('');render();
+  }catch(e){if(e.status===401)return boot();banner('Offline or server not reachable. Showing what was last loaded.')}
+  finally{syncing=false}
+}
+const queue={};
+function put(id,kind,data){
+  const prev=R.get(id);R.set(id,{id,kind,data,updated:prev?.updated||0,del:0});render();
+  queue[id]=(queue[id]||Promise.resolve()).then(()=>api('PUT','/api/rec/'+encodeURIComponent(id),{kind,data}))
+    .then(j=>{const r=R.get(id);if(r)r.updated=j.updated})
+    .catch(e=>{toast('Not saved: '+e.message);if(prev)R.set(id,prev);else R.delete(id);render()});
+  return queue[id];
+}
+const timers={};
+function putLater(id,kind,data,ms=700){const prev=R.get(id);R.set(id,{id,kind,data,updated:prev?.updated||0,del:0});render();clearTimeout(timers[id]);timers[id]=setTimeout(()=>put(id,kind,R.get(id).data),ms)}
+async function del(id){const prev=R.get(id);if(prev)R.set(id,{...prev,del:1});render();try{await api('DELETE','/api/rec/'+encodeURIComponent(id))}catch(e){toast('Not deleted: '+e.message);if(prev)R.set(id,prev);render()}}
+
+async function shrink(f){
+  try{const b=await createImageBitmap(f);const s=Math.min(1,1600/Math.max(b.width,b.height));
+    const c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);
+    c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.8));
+  }catch(e){return f}
+}
+const upload=async f=>(await api('POST','/api/upload',f)).key;
+
+// ---------- derived ----------
+const planPct=t=>{const s=parse(t.s),e=parse(t.e);if(now<=s)return 0;if(now>=e)return 100;return Math.round((now-s)/(e-s)*100)};
+const behind=t=>t.p<100&&planPct(t)-t.p>=10;
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+const tasks=()=>of('task').sort((a,b)=>a.s.localeCompare(b.s));
+const overall=()=>avg(tasks().map(t=>+t.p||0));
+const overallPlan=()=>avg(tasks().map(planPct));
+const defs=()=>of('defect');
+const openDef=()=>defs().filter(d=>d.st==='Open');
+const overdue=d=>d.st==='Open'&&d.due<T;
+const orders=()=>of('order').sort((a,b)=>b.ts-a.ts);
+const photos=()=>of('photo').sort((a,b)=>b.ts-a.ts);
+const delays=()=>of('delay').sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts);
+const works=()=>of('work').sort((a,b)=>b.ts-a.ts);
+
+// ---------- nav ----------
+const LABEL={today:'Today',me:'My site',work:'Work done',progress:'Progress',photos:'Photos',defects:'Defects',drawings:'Drawings',orders:'Hardware',setup:'Setup'};
+const VIEWS={sup:['today','work','progress','photos','defects','drawings','orders','setup'],boss:['today','work','progress','photos','defects','drawings'],crew:['me','work','photos','drawings']};
+const isSup=()=>ME?.role==='sup';
+const badge=v=>v==='defects'?openDef().length:v==='progress'?tasks().filter(behind).length:v==='orders'?orders().filter(o=>o.st==='Requested').length:v==='work'?works().filter(w=>w.d===T&&!w.chk).length:v==='me'?openDef().filter(d=>d.w===ME.crew).length:0;
+function nav(){
+  const vs=VIEWS[ME.role]||VIEWS.boss;let cur=location.hash.slice(1);if(!vs.includes(cur))cur=vs[0];
+  $('#nav').innerHTML=vs.map(k=>`<a href="#${k}" class="${k===cur?'on':''}">${LABEL[k]}${badge(k)?`<i>${badge(k)}</i>`:''}</a>`).join('');
+  Object.keys(LABEL).forEach(k=>$('#v-'+k).classList.toggle('on',k===cur));
+}
+
+// ---------- render ----------
+const opts=(arr)=>arr.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+function fillSelect(el,html){const v=el.value;if(el.dataset.h===html)return;el.innerHTML=html;el.dataset.h=html;if([...el.options].some(o=>o.value===v))el.value=v}
+function selects(){
+  const S=SET();
+  $$('.crews').forEach(el=>fillSelect(el,opts(S.crews.map(c=>[c.id,c.name]))));
+  $$('.zones').forEach(el=>fillSelect(el,opts(S.zones.map(z=>[z,z]))));
+  fillSelect($('#oSup'),opts(S.sups.map(s=>[s,s])));
+  fillSelect($('#gfW'),opts([['','All crews'],...S.crews.map(c=>[c.id,c.name])]));
+  if(ME.role==='crew'){$('#pW').value=ME.crew;$('#pW').disabled=true;$('#kCrew').value=ME.crew;$('#kCrew').disabled=true}
+}
+function header(){
+  const S=SET();$('#pName').textContent=S.name||'Site daily desk';document.title=S.name?S.name+' · Site daily desk':'Site daily desk';
+  $('#today').textContent=dayName(now);
+  $('#whoami').textContent=ME.name+' · '+(ME.role==='sup'?'Supervisor':ME.role==='boss'?'Boss':crewName(ME.crew));
+  const o=overall(),p=overallPlan();
+  $('#kpis').innerHTML=tasks().length?[[o+'%','done'],[(o-p>=0?'+':'')+(o-p)+'%','vs programme'],[menTotal(),'men on site'],[openDef().length,'open defects']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join(''):'';
+  $$('.sup').forEach(el=>el.hidden=!isSup());
+  $$('.supw').forEach(el=>el.disabled=!isSup());
+  $$('.up').forEach(el=>el.hidden=ME.role==='boss');
+}
+function setVal(el,v){if(document.activeElement!==el&&el.value!==v)el.value=v}
+
+function report(){
+  const S=SET(),D=dayRec(),M=men(),L=[];
+  L.push(`*DAILY SITE REPORT*\n${dayName(now)}`+(S.name?`\nProject: ${S.name}`:''));
+  L.push(`Weather: AM ${D.wAm} / PM ${D.wPm}`);
+  const on=S.crews.filter(c=>M[c.id]),off=S.crews.filter(c=>!M[c.id]);
+  L.push(`*Manpower (${menTotal()})*\n`+(on.map(c=>`• ${c.name}: ${M[c.id]}`).join('\n')||'• No headcount yet')+(off.length?'\n• Not on site: '+off.map(c=>c.name).join(', '):''));
+  const moved=tasks().filter(t=>t.pd===T&&t.p!==t.p0);
+  L.push(`*Work done today*\n`+(moved.length?moved.map(t=>`• ${t.z}: ${t.n} ${t.p0}% → ${t.p}%`).join('\n'):'• No progress updated yet'));
+  if(tasks().length)L.push(`*Overall progress: ${overall()}%* (programme ${overallPlan()}%)`);
+  const b=tasks().filter(behind);
+  if(b.length)L.push(`*Behind programme*\n`+b.map(t=>`• ${t.n}, ${t.z}: ${t.p}% vs ${planPct(t)}% (${crewName(t.w)})`).join('\n'));
+  const rd=delays().filter(d=>d.d>=add(-7));
+  if(rd.length)L.push(`*Delays this week*\n`+rd.map(d=>`• ${nice(d.d)} ${crewName(d.w)}: ${d.t}, ${d.days} day${d.days==1?'':'s'}${d.n?' ('+d.n+')':''}`).join('\n'));
+  const od=openDef();L.push(`*Defects:* ${od.length} open, ${od.filter(overdue).length} overdue`);
+  const ph=photos().filter(p=>p.d===T);
+  L.push(`*Photos today:* ${ph.length}`+(ph.length?' ('+S.zones.map(z=>[z,ph.filter(p=>p.z===z).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ')+')':''));
+  const ord=orders().filter(o=>o.st!=='Delivered');
+  if(ord.length)L.push(`*Hardware*\n`+ord.map(o=>`• ${o.i} × ${o.q} ${o.u} for ${crewName(o.f)}: ${o.st}`).join('\n'));
+  if(D.issues?.trim())L.push(`*Issues*\n${D.issues.trim()}`);
+  if(D.tmr?.trim())L.push(`*Tomorrow*\n${D.tmr.trim()}`);
+  return L.join('\n\n');
+}
+function boss(){
+  const b=tasks().filter(behind),o=overall(),p=overallPlan(),D=dayRec();
+  return `Boss, update ${nice(T)}:\n${o}% done, programme ${p}% (${o>=p?'on track':(p-o)+'% behind'}).\n${menTotal()} men on site today.`+
+    (b.length?`\nBehind: `+b.map(t=>`${t.n} (${crewName(t.w)})`).join(', ')+'.':'')+`\n${openDef().length} defects open.`+
+    (D.issues?.trim()?`\nMain issue: ${D.issues.trim().split('\n')[0]}`:'');
+}
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+
+function stepper(id,n,can){return can?`<div class="step"><button data-c="${esc(id)}" data-d="-1" aria-label="fewer">−</button><span>${n||0}</span><button data-c="${esc(id)}" data-d="1" aria-label="more">+</button></div>`:`<b style="text-align:center">${n||0}</b>`}
+function renderToday(){
+  const S=SET(),D=dayRec(),M=men();
+  setVal($('#wAm'),D.wAm);setVal($('#wPm'),D.wPm);setVal($('#issues'),D.issues||'');setVal($('#tmr'),D.tmr||'');
+  $('#crew').innerHTML=S.crews.length?S.crews.map(c=>`<div class="crew"><span>${esc(c.name)}</span>${stepper(c.id,M[c.id],isSup())}</div>`).join('')+`<div class="crew"><b>Total</b><b style="text-align:center">${menTotal()}</b></div>`:'<p class="empty">Add subcons in Setup first.</p>';
+  const r=report();$('#rep').textContent=r;$('#waRep').href=wa(r);
+}
+function renderMe(){
+  if(ME.role!=='crew')return;
+  $('#meName').textContent=crewName(ME.crew);
+  $('#meMen').innerHTML=`<div class="crew"><span>Workers here today</span>${stepper(ME.crew,men()[ME.crew],true)}</div>`;
+  const mine=photos().filter(p=>p.d===T&&p.w===ME.crew).length;
+  $('#mePh').textContent=mine?`You've sent ${mine} photo${mine>1?'s':''} today.`:'No photos sent today yet.';
+  const ds=defs().filter(d=>d.w===ME.crew&&d.st!=='Checked').sort((a,b)=>a.due.localeCompare(b.due));
+  $('#meDef').innerHTML=ds.length?ds.map(d=>`<div class="item"><div>${fileUrl(d.ph)?`<img class="thumb" src="${fileUrl(d.ph)}" alt=""> `:''}<strong>${esc(d.loc)}</strong><br>${esc(d.desc)}<br><small>Due ${nice(d.due)} ${overdue(d)?'<span class="tag late">Overdue</span>':''}</small></div>${d.st==='Open'?`<button class="sm pri" data-fix="${esc(d.id)}">Fixed + photo</button>`:'<span class="tag y">Waiting check</span>'}</div>`).join(''):'<p class="empty">Nothing to fix. Good job.</p>';
+  const os=orders().filter(o=>o.f===ME.crew).slice(0,10);
+  $('#meOrd').innerHTML=os.map(o=>`<div class="item"><span>${esc(o.i)} × ${esc(o.q)} ${esc(o.u)}</span><span class="tag ${o.st==='Delivered'?'ok':'y'}">${esc(o.st)}</span></div>`).join('');
+}
+function renderProgress(){
+  const f=$('#pf').value,S=SET(),ts=tasks();
+  if(!ts.length){$('#zones').innerHTML=`<p class="empty">No programme yet.${isSup()?' Add works in Setup.':''}</p>`}
+  else{
+    const zs=[...new Set([...S.zones,...ts.map(t=>t.z)])];
+    $('#zones').innerHTML=zs.map(z=>{const inZ=ts.filter(t=>t.z===z),show=inZ.filter(t=>f==='all'||behind(t));if(!show.length)return'';
+      return `<div class="zone"><h3><span>${esc(z)}</span><span>${avg(inZ.map(t=>+t.p||0))}%</span></h3>`+show.map(t=>{const pl=planPct(t),bh=behind(t);
+        return `<div class="task"><div><div class="row" style="justify-content:space-between"><strong>${esc(t.n)}</strong><span>${bh?`<span class="tag late">${pl-t.p}% behind</span> `:t.p>=100?'<span class="tag ok">Done</span> ':''}<small style="color:var(--mute)">${esc(crewName(t.w))} · ${nice(t.s)}–${nice(t.e)}</small></span></div><div class="bar"><span class="${bh?'behind':''}" style="width:${+t.p||0}%"></span><em style="left:calc(${pl}% - 2px)"></em></div></div><div class="ctl">${isSup()?`<button class="sm" data-t="${esc(t.id)}" data-d="-5" aria-label="minus 5 percent">−5</button>`:''}<b>${+t.p||0}%</b>${isSup()?`<button class="sm" data-t="${esc(t.id)}" data-d="5" aria-label="plus 5 percent">+5</button>`:''}</div></div>`}).join('')+'</div>'}).join('')||'<p class="empty">Nothing behind programme.</p>';
+  }
+  const ds=delays(),by={};ds.forEach(d=>by[d.w]=(by[d.w]||0)+(+d.days||0));const max=Math.max(1,...Object.values(by));
+  $('#delays').innerHTML=ds.length?'<h3 style="font-size:18px;margin-bottom:6px">Days lost by party</h3>'+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([w,n])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(crewName(w))}</span><b>${n} d</b></div><div class="bar"><span class="behind" style="width:${n/max*100}%"></span></div></div>`).join('')+
+    '<div style="margin-top:14px">'+ds.slice(0,50).map(d=>`<div class="item"><div><strong>${esc(crewName(d.w))}</strong> · ${esc(d.t)}<br><small>${nice(d.d)}${d.n?' · '+esc(d.n):''}</small></div><span class="tag late">${esc(d.days)} d</span></div>`).join('')+'</div>':'<p class="empty">No delays logged.</p>';
+}
+let pendingDel=null;
+function renderPhotos(){
+  const S=SET(),fw=$('#gfW').value,ps=photos().filter(p=>!fw||p.w===fw).slice(0,400);
+  if(!ps.length){$('#gallery').innerHTML='<p class="empty">No photos yet.</p>';return}
+  const days=[...new Set(ps.map(p=>p.d))];
+  $('#gallery').innerHTML=days.map(d=>{const pd=ps.filter(p=>p.d===d);const zs=[...new Set([...S.zones,...pd.map(p=>p.z)])];
+    return `<h3 style="margin:18px 0 8px">${d===T?'Today':nice(d)} · ${pd.length} photos</h3>`+zs.map(z=>{const zp=pd.filter(p=>p.z===z);return zp.length?`<p style="margin:10px 0 6px;font-weight:600">${esc(z)}</p><div class="ph">${zp.map(p=>`<figure><a href="${fileUrl(p.key)}" target="_blank" rel="noopener"><img loading="lazy" src="${fileUrl(p.key)}" alt="${esc(p.n||p.t)}"></a><figcaption>${esc(p.t)} · ${esc(crewName(p.w))}${p.n?' · '+esc(p.n):''}</figcaption>${isSup()?`<button class="x" data-pdel="${esc(p.id)}">${pendingDel===p.id?'Tap to confirm':'Delete'}</button>`:''}</figure>`).join('')}</div>`:''}).join('')}).join('');
+}
+function renderDefects(){
+  const order={Open:0,Fixed:1,Checked:2};
+  const ds=defs().sort((a,b)=>order[a.st]-order[b.st]||a.due.localeCompare(b.due));
+  $('#defT').innerHTML=ds.length?'<thead><tr><th>Photo</th><th>Location</th><th>Defect</th><th>Assigned</th><th>Due</th><th>Status</th></tr></thead><tbody>'+ds.map(d=>`<tr><td>${fileUrl(d.ph)?`<a href="${fileUrl(d.ph)}" target="_blank" rel="noopener"><img class="thumb" src="${fileUrl(d.ph)}" alt="before"></a>`:''}${fileUrl(d.fx)?` <a href="${fileUrl(d.fx)}" target="_blank" rel="noopener"><img class="thumb" src="${fileUrl(d.fx)}" alt="after"></a>`:''}</td><td>${esc(d.loc)}</td><td>${esc(d.desc)}</td><td>${esc(crewName(d.w))}</td><td>${nice(d.due)} ${overdue(d)?'<span class="tag late">Overdue</span>':''}</td><td>${(()=>{const tg=d.st==='Open'?'<span class="tag late">Open</span>':d.st==='Fixed'?'<span class="tag y">Fixed</span>':'<span class="tag ok">Checked</span>';return isSup()?`<button class="sm" data-x="${esc(d.id)}" aria-label="change status">${tg}</button>`:tg})()}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">No defects logged.</td></tr></tbody>';
+  const by={};openDef().forEach(d=>by[d.w]=(by[d.w]||0)+1);
+  $('#defBy').innerHTML=Object.keys(by).length?Object.entries(by).map(([w,n])=>`<div class="item"><span>${esc(crewName(w))}</span><b style="font:800 24px 'Barlow Condensed'">${n}</b></div>`).join(''):'<p>Nothing open.</p>';
+}
+function renderDrawings(){
+  const q=$('#gQ').value.toLowerCase(),old=$('#gOld').checked;
+  const ds=of('drawing').filter(d=>(old||!d.old)&&(d.no+' '+d.t).toLowerCase().includes(q)).sort((a,b)=>a.no.localeCompare(b.no)||(a.old?1:0)-(b.old?1:0)||b.ts-a.ts);
+  $('#dwgT').innerHTML=ds.length?'<thead><tr><th>No.</th><th>Title</th><th>Rev</th><th>Received</th><th>From</th></tr></thead><tbody>'+ds.map(d=>`<tr class="${d.old?'old':''}"><td>${fileUrl(d.file)?`<a href="${fileUrl(d.file)}" target="_blank" rel="noopener"><strong>${esc(d.no)}</strong></a>`:`<strong>${esc(d.no)}</strong>`}</td><td>${esc(d.t)}</td><td>${esc(d.r)}${!d.old&&d.d>=add(-7)?' <span class="tag y">New</span>':''}${d.old?' superseded':''}</td><td>${nice(d.d)}</td><td>${esc(d.f)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">No drawings yet.</td></tr></tbody>';
+}
+function renderWork(){
+  const ws=works().filter(w=>w.d===T).slice(0,200);
+  $('#workT').innerHTML=ws.length?'<thead><tr><th>Worker</th><th>Crew</th><th>Time</th><th>Block/Level</th><th>Work done</th><th>Unit</th><th>Target</th><th>Remarks</th><th></th></tr></thead><tbody>'+
+    ws.map(w=>`<tr><td data-l="Worker">${esc(w.n)}</td><td data-l="Crew">${esc(crewName(w.w))}</td><td data-l="Time">${esc(w.s)}–${esc(w.e)}</td><td data-l="Block/Level">${esc(w.blk)} / ${esc(w.lvl)}</td><td data-l="Work done">${esc(w.wd)}</td><td data-l="Unit">${esc(w.u)}</td><td data-l="Target">${w.tgt==='v'?'<span class="tag ok">✓</span>':'<span class="tag late">✗</span>'}</td><td data-l="Remarks">${esc(w.note||'')}</td><td data-l="">${w.chk?'<span class="tag ok">Checked</span>':isSup()?`<button class="sm" data-wchk="${esc(w.id)}">Mark checked</button>`:'<span class="tag y">Pending</span>'}</td></tr>`).join('')+'</tbody>'
+    :'<tbody><tr><td class="empty">No work logged today yet.</td></tr></tbody>';
+}
+const ticked=new Set();
+function poText(){const os=orders().filter(o=>o.st==='Requested'&&ticked.has(o.id));const S=SET();
+  return os.length?`Hi ${$('#oSup').value||''}, order for ${S.name||'our site'} (${nice(T)}):\n`+os.map((o,i)=>`${i+1}. ${o.i} × ${o.q} ${o.u}`).join('\n')+`\nPlease deliver to site, call before sending. Thanks.`:''}
+function renderOrders(){
+  if(!isSup())return;
+  const os=orders().slice(0,100);
+  $('#orders').innerHTML=os.length?os.map(o=>`<div class="item"><label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px">${o.st==='Requested'?`<input type="checkbox" data-o="${esc(o.id)}" ${ticked.has(o.id)?'checked':''}>`:''}<span><strong>${esc(o.i)}</strong> × ${esc(o.q)} ${esc(o.u)}<br><small>for ${esc(crewName(o.f))} · ${nice(o.d)}</small></span></label>${o.st==='Ordered'?`<button class="sm" data-dl="${esc(o.id)}">Mark delivered</button>`:`<span class="tag ${o.st==='Delivered'?'ok':'y'}">${esc(o.st)}</span>`}</div>`).join(''):'<p class="empty">No requests.</p>';
+  $('#waPO').href=wa(poText()||' ');
+}
+let PEOPLE=[];
+async function loadPeople(){if(!isSup())return;try{PEOPLE=(await api('GET','/api/people')).people;renderSetup()}catch(e){toast(e.message)}}
+function renderSetup(){
+  if(!isSup())return;
+  const S=SET();
+  setVal($('#sPName'),S.name||'');
+  const chip=(l,k,i)=>`<span class="chip">${esc(l)}<button data-rm="${k}" data-i="${i}" aria-label="remove ${esc(l)}">×</button></span>`;
+  $('#zList').innerHTML=S.zones.map((z,i)=>chip(z,'zones',i)).join('')||'<span class="note">None yet</span>';
+  $('#cList').innerHTML=S.crews.map((c,i)=>chip(c.name,'crews',i)).join('')||'<span class="note">None yet</span>';
+  $('#uList').innerHTML=S.sups.map((s,i)=>chip(s,'sups',i)).join('')||'<span class="note">None yet</span>';
+  $('#sample').innerHTML=!S.crews.length&&!tasks().length?'<div class="empty">Want to try it first? <button id="loadSample" class="sm" style="margin-left:6px">Fill in a sample terrace project</button><br>You can remove everything afterwards.</div>':'';
+  $('#people').innerHTML=PEOPLE.map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><br><small>${p.role==='sup'?'Supervisor':p.role==='boss'?'Boss':esc(crewName(p.crew))}</small></div><div class="row"><button class="sm" data-copy="${esc(p.id)}">Copy link</button><a class="btn sm" target="_blank" rel="noopener" href="${wa(linkMsg(p))}">WhatsApp</a>${p.id!==ME.id?`<button class="sm" data-reset="${esc(p.id)}">New link</button><button class="sm" data-pout="${esc(p.id)}">Remove</button>`:''}</div></div>`).join('');
+  $('#hCrewL').hidden=$('#hRole').value!=='crew';
+  $('#tList').innerHTML=tasks().map(t=>`<div class="item"><div><strong>${esc(t.n)}</strong> · ${esc(t.z)}<br><small>${esc(crewName(t.w))} · ${nice(t.s)}–${nice(t.e)} · ${+t.p||0}%</small></div><button class="sm" data-tdel="${esc(t.id)}">Remove</button></div>`).join('');
+}
+const linkOf=p=>location.origin+'/#k='+p.token;
+const linkMsg=p=>`Hi ${p.name}, this is your link for the site app. Use it to send headcount, photos and hardware requests. Don't share it:\n${linkOf(p)}`;
+
+function render(){if(!ME)return;selects();header();nav();renderToday();renderMe();renderWork();renderProgress();renderPhotos();renderDefects();renderDrawings();renderOrders();renderSetup()}
+
+// ---------- events ----------
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('Copy blocked: select the text and copy by hand')}};
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#k='))return linkLogin(location.hash.slice(3));ME&&nav()});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,[data-o]');if(!b||!ME)return;const d=b.dataset;
+  if(d.c){const S=men();const n=Math.max(0,(+S[d.c]||0)+ +d.d);putLater('men:'+T+':'+d.c,'men',{d:T,w:d.c,n})}
+  else if(d.t){const t=tasks().find(x=>x.id===d.t);if(!t)return;const p=Math.min(100,Math.max(0,(+t.p||0)+ +d.d));const{id,...rest}=t;putLater(t.id,'task',{...rest,p,p0:t.pd===T?t.p0:t.p,pd:T},500)}
+  else if(d.x){const x=defs().find(y=>y.id===d.x);const{id,...rest}=x;put(id,'defect',{...rest,st:{Open:'Fixed',Fixed:'Checked',Checked:'Open'}[x.st]})}
+  else if(d.fix){fixId=d.fix;$('#fxFile').click()}
+  else if(d.pdel){if(pendingDel===d.pdel){pendingDel=null;del(d.pdel)}else{pendingDel=d.pdel;renderPhotos();setTimeout(()=>{if(pendingDel===d.pdel){pendingDel=null;renderPhotos()}},3000)}}
+  else if(d.dl){const o=orders().find(y=>y.id===d.dl);const{id,...rest}=o;put(id,'order',{...rest,st:'Delivered'})}
+  else if(d.wchk){const w=works().find(y=>y.id===d.wchk);const{id,...rest}=w;put(id,'work',{...rest,chk:1})}
+  else if(d.rm){const S=SET();const arr=[...S[d.rm]];arr.splice(+d.i,1);put('setup','setup',{...S,[d.rm]:arr})}
+  else if(d.tdel){del(d.tdel)}
+  else if(d.copy){const p=PEOPLE.find(x=>x.id===d.copy);copy(linkOf(p),'Link copied for '+p.name)}
+  else if(d.reset){try{await api('POST','/api/people/'+d.reset+'/reset');await loadPeople();toast('Old link stopped. Send the new one.')}catch(er){toast(er.message)}}
+  else if(d.pout){try{await api('DELETE','/api/people/'+d.pout);await loadPeople();toast('Removed')}catch(er){toast(er.message)}}
+  else if(b.id==='loadSample')loadSample();
+});
+const fx=document.createElement('input');fx.type='file';fx.accept='image/*';fx.id='fxFile';fx.hidden=true;document.body.append(fx);
+let fixId=null;
+fx.onchange=async()=>{const f=fx.files[0];fx.value='';const x=defs().find(y=>y.id===fixId);if(!x)return;let key='';
+  if(f){toast('Uploading photo…');try{key=await upload(await shrink(f))}catch(e){toast('Photo not sent: '+e.message)}}
+  const{id,...rest}=x;put(id,'defect',{...rest,st:'Fixed',...(key?{fx:key}:{})});toast('Marked fixed. Supervisor will check.')};
+
+$('#wAm').onchange=$('#wPm').onchange=()=>putLater('day:'+T,'day',{...dayRec(),wAm:$('#wAm').value,wPm:$('#wPm').value});
+$('#issues').oninput=$('#tmr').oninput=()=>putLater('day:'+T,'day',{...dayRec(),issues:$('#issues').value,tmr:$('#tmr').value},1200);
+$('#cpRep').onclick=()=>copy(report(),'Daily report copied');
+$('#cpBoss').onclick=()=>copy(boss(),'Boss summary copied');
+$('#pf').onchange=renderProgress;$('#gfW').onchange=renderPhotos;
+$('#dAdd').onclick=()=>{put('dl'+nid(),'delay',{d:T,w:$('#dWho').value,t:$('#dType').value,days:+$('#dDays').value||0,n:$('#dNote').value.trim(),ts:Date.now()});$('#dNote').value='';toast('Delay logged')};
+
+let stage=[];
+const staged=()=>{$('#stageN').textContent=stage.length?stage.length+' photos ready':'Or drop photos here.';$('#pAdd').disabled=!stage.length};
+const take=fs=>{stage=stage.concat([...fs].filter(f=>f.type.startsWith('image/')));staged()};
+$('#files').onchange=e=>take(e.target.files);
+$('#drop').addEventListener('dragover',e=>e.preventDefault());
+$('#drop').addEventListener('drop',e=>{e.preventDefault();take(e.dataTransfer.files)});
+$('#pAdd').onclick=async()=>{
+  const z=$('#pZone').value,t=$('#pType').value,n=$('#pNote').value.trim(),w=ME.role==='crew'?ME.crew:$('#pW').value;
+  if(!z||!w){toast('Ask the supervisor to add zones and crews first');return}
+  const list=stage;stage=[];$('#files').value='';$('#pAdd').disabled=true;let ok=0;
+  for(let i=0;i<list.length;i++){$('#stageN').textContent=`Uploading ${i+1} of ${list.length}…`;
+    try{const key=await upload(await shrink(list[i]));await put('ph'+nid(),'photo',{key,z,t,n,w,d:T,ts:Date.now()});ok++}
+    catch(e){toast('Photo '+(i+1)+' not sent: '+e.message)}}
+  staged();$('#pNote').value='';toast(`${ok} of ${list.length} photos filed under ${z}`);
+};
+$('#xAdd').onclick=async()=>{const loc=$('#xLoc').value.trim(),desc=$('#xDesc').value.trim();if(!loc||!desc){toast('Add location and defect first');return}
+  let ph='';const f=$('#xPh').files[0];if(f){try{ph=await upload(await shrink(f))}catch(e){toast('Photo not sent: '+e.message)}}
+  put('df'+nid(),'defect',{loc,desc,w:$('#xWho').value,due:$('#xDue').value||add(3),st:'Open',ph,ts:Date.now()});
+  $('#xLoc').value='';$('#xDesc').value='';$('#xPh').value='';toast('Defect added')};
+$('#cpDef').onclick=()=>{const by={};openDef().forEach(d=>(by[d.w]=by[d.w]||[]).push(d));copy(Object.entries(by).map(([w,ds])=>`*${crewName(w)}*, please fix:\n`+ds.map(d=>`• ${d.loc}: ${d.desc} (by ${nice(d.due)})`).join('\n')).join('\n\n')||'No open defects.','Defect list copied')};
+$('#gQ').oninput=renderDrawings;$('#gOld').onchange=renderDrawings;
+$('#nAdd').onclick=async()=>{const no=$('#nNo').value.trim().toUpperCase(),r=$('#nRev').value.trim().toUpperCase();if(!no||!r){toast('Add drawing no. and rev');return}
+  let file='';const f=$('#nFile').files[0];
+  if(f){toast('Uploading drawing…');try{file=await upload(f.type==='application/pdf'?f:await shrink(f))}catch(e){toast('File not sent: '+e.message);return}}
+  const cur=of('drawing').filter(d=>d.no===no&&!d.old);
+  for(const d of cur){const{id,...rest}=d;await put(id,'drawing',{...rest,old:1})}
+  await put('dw'+nid(),'drawing',{no,t:$('#nTitle').value.trim()||cur[0]?.t||'',r,d:T,f:$('#nFrom').value,file,ts:Date.now()});
+  ['#nNo','#nTitle','#nRev','#nFile'].forEach(s=>$(s).value='');toast(cur.length?`${no} rev ${cur[0].r} superseded by rev ${r}`:`${no} added`)};
+$('#kAdd').onclick=()=>{
+  const n=$('#kName').value.trim(),w=ME.role==='crew'?ME.crew:$('#kCrew').value;
+  if(!n||!w){toast('Add worker name and crew');return}
+  put('wk'+nid(),'work',{d:T,w,n,s:$('#kS').value,e:$('#kE').value,blk:$('#kBlk').value.trim(),lvl:$('#kLvl').value.trim(),wd:$('#kWd').value.trim(),u:$('#kU').value.trim(),tgt:$('#kTgt').value,note:$('#kNote').value.trim(),chk:0,ts:Date.now()});
+  ['#kName','#kS','#kE','#kBlk','#kLvl','#kWd','#kU','#kNote'].forEach(s=>$(s).value='');
+  toast('Entry added');
+};
+const addOrder=(i,q,u,f)=>{if(!i){toast('Add an item');return false}put('or'+nid(),'order',{i,q:+q||1,u,f,st:'Requested',d:T,ts:Date.now()});return true};
+$('#oAdd').onclick=()=>{if(addOrder($('#oItem').value.trim(),$('#oQty').value,$('#oUnit').value,$('#oFor').value))$('#oItem').value=''};
+$('#mAdd').onclick=()=>{if(addOrder($('#mItem').value.trim(),$('#mQty').value,$('#mUnit').value,ME.crew)){$('#mItem').value='';toast('Sent to supervisor')}};
+$('#orders').addEventListener('change',e=>{const id=e.target.dataset.o;if(!id)return;e.target.checked?ticked.add(id):ticked.delete(id);$('#waPO').href=wa(poText()||' ')});
+const markOrdered=()=>{orders().filter(o=>o.st==='Requested'&&ticked.has(o.id)).forEach(o=>{const{id,...rest}=o;put(id,'order',{...rest,st:'Ordered'})});ticked.clear()};
+$('#oPO').onclick=()=>{const t=poText();if(!t){toast('Tick some requests first');return}copy(t,'Order copied for supplier');markOrdered()};
+$('#waPO').onclick=e=>{if(!poText()){e.preventDefault();toast('Tick some requests first');return}setTimeout(markOrdered,300)};
+$('#sPName').onchange=()=>put('setup','setup',{...SET(),name:$('#sPName').value.trim()});
+const addTo=(k,inp,mk)=>{const v=$(inp).value.trim();if(!v)return;const S=SET();put('setup','setup',{...S,[k]:[...S[k],mk?mk(v):v]});$(inp).value=''};
+$('#zAdd').onclick=()=>addTo('zones','#zNew');$('#cAdd').onclick=()=>addTo('crews','#cNew',v=>({id:'c'+nid(),name:v}));$('#uAdd').onclick=()=>addTo('sups','#uNew');
+[['#zNew','#zAdd'],['#cNew','#cAdd'],['#uNew','#uAdd']].forEach(([i,b])=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$(b).click()}));
+$('#hRole').onchange=()=>$('#hCrewL').hidden=$('#hRole').value!=='crew';
+$('#hAdd').onclick=async()=>{const name=$('#hName').value.trim();if(!name){toast('Add a name');return}
+  try{await api('POST','/api/people',{name,role:$('#hRole').value,crew:$('#hCrew').value});$('#hName').value='';await loadPeople();toast(name+' added. Send them their link.')}catch(e){toast(e.message)}};
+$('#tAdd').onclick=()=>{const n=$('#tName').value.trim(),s=$('#tS').value,e=$('#tE').value;if(!n||!s||!e||!$('#tZone').value||!$('#tWho').value){toast('Fill in zone, work, crew and dates');return}if(e<s){toast('Finish is before start');return}
+  put('tk'+nid(),'task',{z:$('#tZone').value,n,w:$('#tWho').value,s,e,p:0,p0:0,pd:'',ts:Date.now()});$('#tName').value='';toast('Added to programme')};
+$('#out').onclick=async()=>{try{await api('POST','/api/logout')}catch(e){}location.hash='';location.reload()};
+
+async function loadSample(){
+  const C=[['own','Own workers'],['bricks','Ah Hock (brickwork)'],['tiles','Seng Tiling'],['elec','Kuan Electrical'],['plumb','Jaya Plumbing'],['roof','Lim Roofing']].map(([k,name])=>({id:'c'+k,name}));
+  const Z=['Lot 1–6 · Ground floor','Lot 1–6 · First floor','Roof','External works'];
+  await put('setup','setup',{name:'Block B, 12 units double-storey terrace (sample)',zones:Z,crews:C,sups:['Hup Seng Hardware','Kedai Besi Maju']});
+  const W=['tiles','plumb','elec','own','bricks','own','plumb','roof','roof','own'].map(k=>'c'+k);
+  const rows=[[0,'Floor tiling',-14,6,55],[0,'Plumbing first fix',-20,-3,60],[0,'Wiring & conduit',-18,2,85],[0,'Plastering',-25,-5,100],[1,'Brickwall',-21,4,70],[1,'Bathroom waterproofing',-5,5,20],[1,'Plumbing first fix',-10,7,15],[2,'Roof truss',-20,-6,100],[2,'Roof tiles',-6,8,40],[3,'Perimeter drain',-3,15,10]];
+  for(let i=0;i<rows.length;i++){const[z,n,s,e,p]=rows[i];await put('tk'+nid(),'task',{z:Z[z],n,w:W[i],s:add(s),e:add(e),p,p0:p,pd:'',ts:Date.now()})}
+  toast('Sample project loaded');
+}
+
+// ---------- boot ----------
+function gate(setup,msg){$('#app').hidden=true;$('#gate').hidden=false;$('#gLogin').hidden=setup;$('#gSetup').hidden=!setup;$('#gMsg').textContent=msg||''}
+async function linkLogin(tok){history.replaceState(null,'',location.pathname);try{await api('POST','/api/login',{token:tok});boot()}catch(e){gate(false,e.message)}}
+$('#gGo').onclick=()=>{const m=$('#gLink').value.match(/k=([a-f0-9]{64})/)||$('#gLink').value.match(/^([a-f0-9]{64})$/);if(!m){$('#gMsg').textContent="That doesn't look like a sign-in link.";return}linkLogin(m[1])};
+$('#sGo').onclick=async()=>{try{await api('POST','/api/bootstrap',{key:$('#sKey').value,name:$('#sName').value.trim()});boot()}catch(e){$('#gMsg').textContent=e.message}};
+let poll=null;
+async function boot(){
+  if(location.hash.startsWith('#k='))return linkLogin(location.hash.slice(3));
+  try{ME=await api('GET','/api/me')}
+  catch(e){ME=null;if(e.status===401)return gate(!!e.body?.needsSetup);return gate(false,'Server not reachable. Check your connection and reload.')}
+  $('#gate').hidden=true;$('#app').hidden=false;
+  $('#xDue').value=add(3);$('#tS').value=T;$('#tE').value=add(14);
+  $$('.units').forEach(el=>el.innerHTML=opts(UNITS.map(u=>[u,u])));
+  render();await sync();loadPeople();
+  clearInterval(poll);poll=setInterval(()=>{if(!document.hidden){const t=T;setToday();if(t!==T)render();sync()}},20000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME){setToday();sync()}});
+boot();
+}
+</script>
+</body>
+</html>

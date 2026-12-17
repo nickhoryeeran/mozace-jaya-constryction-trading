@@ -1,0 +1,13 @@
+{
+  "name": "site-desk",
+  "private": true,
+  "scripts": {
+    "db:local": "wrangler d1 execute site-desk --local --file=schema.sql",
+    "dev": "wrangler pages dev --port 8788",
+    "db:remote": "wrangler d1 execute site-desk --remote --file=schema.sql",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
